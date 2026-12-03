@@ -1,0 +1,40 @@
+VERIFICACIÓN DEL NEIGHBOR-JOINING PROPIO
+======================================================================
+
+1. La validación rechaza matrices incorrectas
+   no simétrica         rechazada: La matriz no es simétrica.
+   diagonal no nula     rechazada: La diagonal principal no es nula.
+   distancia negativa   rechazada: La matriz contiene distancias negativas.
+   asimetría de 1e-10 aceptada por la tolerancia: True
+
+2. Matrices pequeñas con solución conocida
+   4x4: ((A:1.500000,B:0.500000):5.500000,C:1.000000,D:2.000000);  (coincide con el árbol esperado)
+   5 taxones (ejemplo clásico de Saitou y Nei): ramas terminales {'a': 2.0, 'b': 3.0, 'c': 4.0, 'd': 2.0, 'e': 1.0}
+   las distancias medidas sobre el árbol reproducen exactamente la matriz
+
+3. 200 árboles aleatorios (5-12 hojas) con distancias aditivas
+   árbol original recuperado exactamente: 200/200
+   mismo resultado que Biopython (topología y distancias): 200/200
+
+4. COX1: comparación con DistanceTreeConstructor.nj (Biopython)
+   misma topología sin raíz: True
+   diferencia máxima entre distancias sobre el árbol: 5.3e-07
+   Newick de Biopython: (((Hylobates_lar:0.078145,Pongo_pygmaeus:0.074903)Inner1:0.019050,Gorilla_gorilla:0.052286)Inner2:0.008998,Pan_troglodytes:0.041910,Homo_sapiens:0.044990)Inner3:0.000000;
+   (Newick distinto al propio, pero describe el mismo árbol sin raíz)
+
+5. UPGMA frente a NJ con las mismas distancias COX1
+   biparticiones UPGMA: {Homo sapiens, Pan troglodytes}, {Hylobates lar, Pongo pygmaeus}
+   biparticiones NJ:    {Homo sapiens, Pan troglodytes}, {Hylobates lar, Pongo pygmaeus}
+   misma topología sin raíz: True
+
+   Especie             rama UPGMA   rama NJ   raíz→hoja UPGMA  raíz→hoja NJ*
+   Homo sapiens          0.043450  0.044990          0.075227       0.112111
+   Pan troglodytes       0.043450  0.041910          0.075227       0.109031
+   Gorilla gorilla       0.052367  0.052286          0.075227       0.110409
+   Pongo pygmaeus        0.073173  0.074903          0.075227       0.113976
+   Hylobates lar         0.075227  0.078145          0.075227       0.039073
+   * NJ enraizado a mitad de la rama del gibón (la posición de la raíz no la da NJ)
+
+   ¿Reproduce el árbol las distancias de la matriz? (distancia sobre el árbol - distancia p)
+   UPGMA: error máximo 0.0058 (Gorilla_gorilla–Hylobates_lar), suma de cuadrados 0.000133
+   NJ:    error máximo 0.0069, suma de cuadrados 0.000127

@@ -1,0 +1,33 @@
+=== ITERACIÓN 1 (n = 5) ===
+Nodos activos: ['Homo_sapiens', 'Pan_troglodytes', 'Gorilla_gorilla', 'Pongo_pygmaeus', 'Hylobates_lar']
+Matriz Q:
+[[ 0.       -0.714656 -0.667964 -0.64786  -0.643969]
+ [-0.714656  0.       -0.689364 -0.64786  -0.622568]
+ [-0.667964 -0.689364  0.       -0.643969 -0.673152]
+ [-0.64786  -0.64786  -0.643969  0.       -0.73476 ]
+ [-0.643969 -0.622568 -0.673152 -0.73476   0.      ]]
+Par seleccionado: (Pongo_pygmaeus, Hylobates_lar) | Q_min = -0.734760
+Ramas: Pongo_pygmaeus = 0.074903, Hylobates_lar = 0.078145
+Matriz actualizada:
+[[0.       0.070363 0.072633 0.071336]
+ [0.070363 0.       0.0869   0.108949]
+ [0.072633 0.0869   0.       0.100519]
+ [0.071336 0.108949 0.100519 0.      ]]
+
+=== ITERACIÓN 2 (n = 4) ===
+Nodos activos: ['(Pongo_pygmaeus:0.074903,Hylobates_lar:0.078145)', 'Homo_sapiens', 'Pan_troglodytes', 'Gorilla_gorilla']
+Matriz Q:
+[[ 0.       -0.339818 -0.329118 -0.352464]
+ [-0.339818  0.       -0.352464 -0.329118]
+ [-0.329118 -0.352464  0.       -0.339818]
+ [-0.352464 -0.329118 -0.339818  0.      ]]
+Par seleccionado: ((Pongo_pygmaeus:0.074903,Hylobates_lar:0.078145), Gorilla_gorilla) | Q_min = -0.352464
+Ramas: (Pongo_pygmaeus:0.074903,Hylobates_lar:0.078145) = 0.019050, Gorilla_gorilla = 0.052286
+Matriz actualizada:
+[[0.       0.053988 0.050908]
+ [0.053988 0.       0.0869  ]
+ [0.050908 0.0869   0.      ]]
+
+=== UNIÓN FINAL (n = 3) ===
+Nodos: ['((Pongo_pygmaeus:0.074903,Hylobates_lar:0.078145):0.019050,Gorilla_gorilla:0.052286)', 'Homo_sapiens', 'Pan_troglodytes']
+Ramas: 0.008998, 0.044990, 0.041910
