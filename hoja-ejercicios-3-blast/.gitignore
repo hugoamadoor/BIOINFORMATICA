@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+# bases de datos de BLAST (16S y genoma humano): ocupan varios GB
+bases_datos/
